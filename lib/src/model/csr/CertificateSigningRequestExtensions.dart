@@ -18,9 +18,11 @@ class CertificateSigningRequestExtensions {
   // certificatePolicies
   // authorityInfoAccess => OCSP und caIssuers
 
-  CertificateSigningRequestExtensions({
-    this.subjectAlternativNames,
-  });
+  /// Custom user defined extensions
+  Map<String, dynamic>? customExtensions;
+
+  CertificateSigningRequestExtensions(
+      {this.subjectAlternativNames, this.customExtensions});
 
   /*
    * Json to CertificateSigningRequestExtensions object
