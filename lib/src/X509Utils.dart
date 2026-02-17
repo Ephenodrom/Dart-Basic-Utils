@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:archive/archive.dart' hide KeyParameter, Digest;
+import 'package:archive/archive.dart';
 import 'package:basic_utils/src/CryptoUtils.dart';
 import 'package:basic_utils/src/IterableUtils.dart';
 import 'package:basic_utils/src/StringUtils.dart';
@@ -36,8 +36,9 @@ import 'package:basic_utils/src/model/x509/X509CertificatePublicKeyData.dart';
 import 'package:basic_utils/src/model/x509/X509CertificateValidity.dart';
 import 'package:pointycastle/asn1/unsupported_object_identifier_exception.dart';
 
-import 'package:pointycastle/export.dart'  hide KeyParameter, Digest;
+import 'package:pointycastle/export.dart';
 import 'package:pointycastle/pointycastle.dart';
+import 'package:pointycastle/pointycastle.dart' as pointy;
 
 ///
 /// Helper class for certificate operations.
@@ -639,7 +640,7 @@ class X509Utils {
     for (var i = 0; i < 32; i++) {
       seeds.add(random.nextInt(255));
     }
-    secureRandom.seed(KeyParameter(Uint8List.fromList(seeds)));
+    secureRandom.seed(pointy.KeyParameter(Uint8List.fromList(seeds)));
     return secureRandom;
   }
 
@@ -1114,7 +1115,7 @@ class X509Utils {
 
     // OCTET STRING, -- Hash of issuer's DN
     var issuer = _getIssuerSequence(x509Sequence);
-    var isserHashString = Digest('SHA-1').process(issuer.encode());
+    var isserHashString = pointy.Digest('SHA-1').process(issuer.encode());
     var issuerHash = ASN1OctetString(octets: isserHashString);
     certID.add(issuerHash);
 
@@ -1123,7 +1124,7 @@ class X509Utils {
     var bitsToUse = pubBit.valueBytes!.first == 0
         ? pubBit.valueBytes!.sublist(1)
         : pubBit.valueBytes!;
-    var pubHashString = Digest('SHA-1').process(bitsToUse);
+    var pubHashString = pointy.Digest('SHA-1').process(bitsToUse);
     var issuerKeyHash = ASN1OctetString(octets: pubHashString);
     certID.add(issuerKeyHash);
 
