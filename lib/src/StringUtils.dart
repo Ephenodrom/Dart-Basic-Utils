@@ -478,6 +478,9 @@ class StringUtils {
     var newString = '';
 
     for (final word in separatedWords) {
+      if (word.isEmpty) {
+        continue;
+      }
       newString += word[0].toUpperCase() + word.substring(1).toLowerCase();
     }
 

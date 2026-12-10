@@ -207,6 +207,15 @@ void main() {
     expect(StringUtils.toPascalCase('HELLO_WORLD'), 'HelloWorld');
   });
 
+  test('Test toPascalCase with leading, trailing and empty separators', () {
+    expect(StringUtils.toPascalCase(' hello world'), 'HelloWorld');
+    expect(StringUtils.toPascalCase('hello world '), 'HelloWorld');
+    expect(StringUtils.toPascalCase('_hello_world_'), 'HelloWorld');
+    expect(StringUtils.toPascalCase('-hello-world-'), 'HelloWorld');
+    expect(StringUtils.toPascalCase(''), '');
+    expect(StringUtils.toPascalCase('   '), '');
+  });
+
   test('Test isIP', () {
     expect(StringUtils.isIP('127.0.0.1'), true);
     expect(StringUtils.isIP('0.0.0.0'), true);
